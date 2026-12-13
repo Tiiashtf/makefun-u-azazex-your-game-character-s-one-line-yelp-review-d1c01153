@@ -10,7 +10,9 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 199
+    # Gate: UTF-8 text of 1..199 characters, not only white space.
+    if not 1 <= len(LINE) <= 199 or not LINE.strip():
+        raise SystemExit("line out of bounds")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
